@@ -1,0 +1,70 @@
+package exam;
+
+interface FlyBehavior {
+    void fly();
+}
+
+interface QuackBehavior {
+    void quack();
+}
+
+class FlyWithWings implements FlyBehavior {
+    public void fly() { System.out.println("I am flying with wings!"); }
+}
+
+class FlyNoWay implements FlyBehavior {
+    public void fly() { System.out.println("I cannot fly."); }
+}
+
+class Quack implements QuackBehavior {
+    public void quack() { System.out.println("Quack!"); }
+}
+
+class MuteQuack implements QuackBehavior {
+    public void quack() { System.out.println("<< Silence >>"); }
+}
+
+abstract class Duck {
+    protected FlyBehavior flyBehavior;
+    protected QuackBehavior quackBehavior;
+
+    public void performFly() { flyBehavior.fly(); }
+    public void performQuack() { quackBehavior.quack(); }
+
+    public void setFlyBehavior(FlyBehavior fb) { this.flyBehavior = fb; }
+    public void setQuackBehavior(QuackBehavior qb) { this.quackBehavior = qb; }
+
+    abstract void display();
+}
+
+class MallardDuck extends Duck {
+    public MallardDuck() {
+        flyBehavior = new FlyWithWings();
+        quackBehavior = new Quack();
+    }
+    void display() { System.out.println("I am a Mallard Duck."); }
+}
+
+class RubberDuck extends Duck {
+    public RubberDuck() {
+        flyBehavior = new FlyNoWay();
+        quackBehavior = new MuteQuack();
+    }
+    void display() { System.out.println("I am a Rubber Duck."); }
+}
+
+public class DuckSimulator {
+    public static void main(String[] args) {
+        Duck mallard = new MallardDuck();
+        mallard.display();
+        mallard.performFly();
+        mallard.performQuack();
+
+        Duck rubber = new RubberDuck();
+        rubber.display();
+        rubber.performFly();
+        rubber.setFlyBehavior(new FlyWithWings());
+        System.out.println("After upgrading Rubber Duck:");
+        rubber.performFly();
+    }
+}
